@@ -5,16 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tipsport-extraliga-scraper"
 version = "0.1.0"
-description = "Public match data scrapers for Tipsport Extraliga and KHL"
+description = "Recent public match data scraper for the Czech Tipsport Extraliga"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["requests>=2.31,<3"]
 
 [project.scripts]
 tipsport-extraliga-scraper = "scraper:main"
-khl-scraper = "khl_scraper:main"
 
 [tool.setuptools]
-py-modules = ["scraper", "khl_scraper"]
-
-
+py-modules = ["scraper"]
