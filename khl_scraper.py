@@ -15,6 +15,20 @@ import requests
 
 API = "https://khl.api.webcaster.pro/api/khl_mobile"
 USER_AGENT = "khl-webcaster-scraper/1.0 (personal research)"
+OMIT_KEYS = {"bets", "transactions", "m3u8_url", "feed_url", "iframe_url", "iframe_code"}
+
+
+def clean_payload(value: Any) -> Any:
+    """Keep game data while omitting odds, playback URLs, and embedded players."""
+    if isinstance(value, dict):
+        return {
+            key: clean_payload(item)
+            for key, item in value.items()
+            if key.lower() not in OMIT_KEYS and key.lower() not in {"ip", "caller_ip"}
+        }
+    if isinstance(value, list):
+        return [clean_payload(item) for item in value]
+    return value
 
 
 def get_json(session: requests.Session, path: str, params: dict[str, Any]) -> Any:
@@ -91,7 +105,7 @@ def collect(args: argparse.Namespace) -> int:
             "stage": args.stage,
             "page": page,
             "locale": args.locale,
-        })
+        }))
         if not isinstance(payload, list) or not payload:
             break
         found_new = False
